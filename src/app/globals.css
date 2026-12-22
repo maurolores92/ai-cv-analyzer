@@ -1,0 +1,65 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+
+  /* A green desk blotter, white paper and a red pencil. */
+  --color-desk: light-dark(#ecf0ed, #101714);
+  --color-sheet: light-dark(#ffffff, #1a231f);
+  --color-ink: light-dark(#14201a, #e8eeea);
+  --color-muted: light-dark(#51605a, #a3b2aa);
+  --color-rule: light-dark(#ccd6d0, #34433b);
+  --color-blotter: light-dark(#1b4d3e, #163d31);
+  --color-action: light-dark(#1b4d3e, #8fd3b6);
+  --color-on-action: light-dark(#ffffff, #0c2118);
+  --color-danger: light-dark(#b80f2a, #ff9298);
+
+  /* Marks are always drawn on white paper, so they ignore the color scheme. */
+  --color-pencil: #c8102e;
+  --color-approve: #1b7a55;
+  --color-paper-ink: #14201a;
+}
+
+@layer base {
+  html {
+    color-scheme: light dark;
+  }
+
+  body {
+    @apply bg-desk font-sans text-ink antialiased;
+  }
+
+  ::selection {
+    @apply bg-pencil text-white;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-action;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 1ms !important;
+      transition-duration: 1ms !important;
+    }
+  }
+}
+
+/* Archivo's width axis gives titles their own voice without a second typeface. */
+@utility title {
+  font-stretch: 118%;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
