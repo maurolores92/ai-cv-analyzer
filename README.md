@@ -1,94 +1,109 @@
-# AI CV Analyzer
+# CV Analyzer
 
-Herramienta impulsada por IA para analizar currículums y generar recomendaciones inteligentes para mejorar la estructura, presentación y claridad profesional del CV.
+Analiza un CV con IA y recibe **las correcciones marcadas sobre tu propio PDF**, con un puntaje y propuestas para reescribirlas.
 
-La aplicación ayuda a optimizar currículums mediante análisis automatizados y sugerencias personalizadas generadas con IA.
+![Pantalla de inicio de CV Analyzer](docs/landing.png)
 
----
+[![CI](https://github.com/maurolores92/ai-cv-analyzer/actions/workflows/ci.yml/badge.svg)](https://github.com/maurolores92/ai-cv-analyzer/actions/workflows/ci.yml)
 
-## ✨ Características
+## Qué hace
 
-- 🤖 Análisis de CV con IA
-- 📄 Carga de currículums
-- 🧠 Recomendaciones inteligentes
-- ✍️ Sugerencias de redacción y formato
-- 📊 Evaluación general del CV
-- ⚡ Flujo rápido de análisis
-- 📱 Interfaz moderna y responsive
-- 🔗 Integración con Grok API
+- **Marca el PDF original:** cada corrección se numera y subraya en el lugar exacto del CV.
+- **Propone cómo reescribirlo:** muestra lo que dice hoy y una alternativa, con huecos como `[X %]` en lugar de datos inventados.
+- **Puntúa cuatro criterios:** estructura, logros, claridad y relevancia.
+- **Compara con una oferta (opcional):** indica qué palabras clave aparecen y cuáles faltan.
+- **Señala lo que ya funciona**, para que no lo borres.
+- **Exporta el informe:** cópialo o descárgalo en Markdown.
+- Incluye un CV ficticio para probarlo, diseño adaptable y modo oscuro según el sistema.
 
----
+## Stack
 
-## 🛠️ Tecnologías utilizadas
+| Área           | Tecnología                                      |
+| -------------- | ----------------------------------------------- |
+| Framework      | Next.js 16 (App Router), React 19, TypeScript 6 |
+| Estilos        | Tailwind CSS 4                                  |
+| IA             | AI SDK 7 con Groq (`openai/gpt-oss-120b`)       |
+| Lectura de PDF | PDF.js 6, en el navegador                       |
+| Validación     | Zod 4                                           |
+| Calidad        | Vitest 5, ESLint 10, Prettier, GitHub Actions   |
 
-- React
-- TypeScript
-- TailwindCSS
-- Axios
-- Grok API
+## Empezar
 
----
-
-## 🚀 Instalación
-
-### Clonar el repositorio
+Necesitas Node.js 22.13 o superior y una [clave gratuita de Groq](https://console.groq.com/keys).
 
 ```bash
 git clone https://github.com/maurolores92/ai-cv-analyzer.git
-```
-
-### Instalar dependencias
-
-```bash
+cd ai-cv-analyzer
 npm install
+cp .env.example .env.local
 ```
 
----
-
-## ⚙️ Variables de entorno
-
-Crear un archivo `.env` en la raíz del proyecto:
-
-```env
-VITE_GROK_API_KEY=your_grok_api_key
-```
-
----
-
-## ▶️ Ejecutar el proyecto
+Añade tu clave a `.env.local` y arranca la aplicación:
 
 ```bash
 npm run dev
 ```
 
----
+Estará disponible en <http://localhost:3000>.
 
-## 🧠 Cómo funciona
+| Variable       | Obligatoria | Descripción                                              |
+| -------------- | ----------- | -------------------------------------------------------- |
+| `GROQ_API_KEY` | Sí          | Clave de la API de Groq. Solo se usa en el servidor.     |
+| `GROQ_MODEL`   | No          | Modelo que se usará. Por defecto, `openai/gpt-oss-120b`. |
 
-1. El usuario sube su currículum
-2. La aplicación analiza el contenido
-3. La IA evalúa la estructura y calidad del CV
-4. El usuario recibe recomendaciones personalizadas para mejorarlo
+## Cómo funciona
 
----
+```mermaid
+flowchart LR
+  PDF["CV en PDF"] -->|PDF.js en el navegador| Texto["Texto con posiciones"]
+  Texto -->|Solo el texto| API["/api/analysis"]
+  Oferta["Oferta (opcional)"] --> API
+  API -->|Esquema JSON estricto| Groq
+  Groq -->|Correcciones con citas literales| Marcas["Búsqueda de cada cita"]
+  Texto --> Marcas
+  Marcas --> Informe["PDF marcado e informe"]
+```
 
-## 📌 Mejoras futuras
+### Decisiones técnicas
 
-- Análisis ATS
-- Sistema de puntuación de CV
-- Soporte multiidioma
-- Exportación de recomendaciones en PDF
-- Optimización para LinkedIn
-- Reescritura automática con IA
+- **Respuesta con estructura garantizada.** Un único esquema de Zod define lo que devuelve el modelo, valida la respuesta y genera los tipos de la interfaz.
+- **Las citas se comprueban.** El modelo devuelve fragmentos literales y la aplicación los busca en el PDF. Si uno no existe, no se marca.
+- **La búsqueda tolera el formato.** Compara solo letras y números, así que los saltos de línea, guiones, viñetas y tildes no impiden encontrar una cita.
+- **El puntaje total se calcula en el código**, no lo decide el modelo, y siempre coincide con sus partes.
+- **El PDF no sale del navegador.** A Groq se envía su texto, que incluye los datos personales que contenga. La aplicación no lo guarda.
 
----
+### Estructura
 
-## 👨‍💻 Autor
+```text
+src/
+├── app/          Rutas, estilos globales y endpoint de la API
+├── components/   Componentes compartidos
+├── features/     Funcionalidades: landing, resume, analysis y report
+├── lib/          Lógica pura y esquemas compartidos entre cliente y servidor
+└── server/       Prompt, llamada al modelo y errores del proveedor
+```
 
-Desarrollado por Mauricio Lores
+## Scripts
 
----
+| Comando             | Acción                            |
+| ------------------- | --------------------------------- |
+| `npm run dev`       | Inicia el servidor de desarrollo  |
+| `npm run build`     | Genera la versión de producción   |
+| `npm test`          | Ejecuta los tests                 |
+| `npm run lint`      | Analiza el código con ESLint      |
+| `npm run typecheck` | Comprueba los tipos               |
+| `npm run format`    | Da formato al código con Prettier |
 
-## 📄 Licencia
+## Limitaciones
 
-Este proyecto está licenciado bajo la licencia MIT.
+- El CV debe ser un PDF con texto, de hasta 10 MB y 15.000 caracteres. Los escaneados no se pueden leer.
+- El puntaje es orientativo: lo estima un modelo y puede variar entre análisis.
+- La API no limita las peticiones por usuario. Añade ese control antes de publicarla con tu propia clave.
+
+## Autor
+
+**Mauricio Lores** · [GitHub](https://github.com/maurolores92) · [LinkedIn](https://www.linkedin.com/in/mauriciolores/)
+
+## Licencia
+
+[MIT](LICENSE)
