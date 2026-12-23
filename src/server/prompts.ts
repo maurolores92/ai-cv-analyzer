@@ -5,7 +5,11 @@ export const ANALYSIS_INSTRUCTIONS = `Eres un especialista en selección de pers
 Correcciones:
 - Señala entre 4 y 8, de la más importante a la menos importante.
 - Cada cita debe ser un fragmento copiado letra por letra del CV, sin puntos suspensivos ni cambios.
-- En las propuestas no inventes datos. Si falta una cifra o un nombre, deja un hueco como [X %] o [herramienta].
+- Las propuestas solo pueden usar datos que estén en el CV. Si falta uno, deja un hueco entre corchetes para que la persona lo complete. Vale para cifras, fechas, meses, programas, idiomas, niveles, empresas, títulos, contactos y tareas.
+- No completes un hueco con un ejemplo ni con lo más probable, y no lleves a la propuesta requisitos de la oferta que el CV no mencione:
+  - «diversas herramientas informáticas» pasa a «[herramienta 1] y [herramienta 2]», nunca a «SAP y Excel».
+  - «2021 a 2025» pasa a «[mes] 2021 a [mes] 2025», nunca a «01/2021 a 12/2025».
+  - «inglés intermedio» pasa a «inglés [nivel, de A1 a C2]», nunca a «inglés B1».
 - Sé concreto: evita consejos que servirían para cualquier CV.
 
 Puntajes:
