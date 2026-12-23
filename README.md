@@ -68,6 +68,7 @@ flowchart LR
 
 - **Respuesta con estructura garantizada.** Un único esquema de Zod define lo que devuelve el modelo, valida la respuesta y genera los tipos de la interfaz.
 - **Las citas se comprueban.** El modelo devuelve fragmentos literales y la aplicación los busca en el PDF. Si uno no existe, no se marca.
+- **Las cifras inventadas se quitan.** Si una propuesta trae un número que no está en el CV, el código lo cambia por un hueco para completar.
 - **La búsqueda tolera el formato.** Compara solo letras y números, así que los saltos de línea, guiones, viñetas y tildes no impiden encontrar una cita.
 - **El puntaje total se calcula en el código**, no lo decide el modelo, y siempre coincide con sus partes.
 - **El PDF no sale del navegador.** A Groq se envía su texto, que incluye los datos personales que contenga. La aplicación no lo guarda.
@@ -98,7 +99,7 @@ src/
 
 - El CV debe ser un PDF con texto, de hasta 10 MB y 15.000 caracteres. Los escaneados no se pueden leer.
 - El puntaje es orientativo: lo estima un modelo y puede variar entre análisis.
-- La API no limita las peticiones por usuario. Añade ese control antes de publicarla con tu propia clave.
+- El límite de uso por visitante se guarda en la memoria de cada instancia del servidor: frena el abuso ocasional, pero no es una cuota estricta.
 
 ## Autor
 
