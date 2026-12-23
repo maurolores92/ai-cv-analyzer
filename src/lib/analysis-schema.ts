@@ -37,7 +37,9 @@ export const analysisSchema = z.object({
       rewrite: z
         .string()
         .nullable()
-        .describe('Texto listo para reemplazar el fragmento citado. null si no aplica'),
+        .describe(
+          'Texto que reemplaza el fragmento citado, solo con datos del CV y huecos entre corchetes para lo que falte. null si no aplica',
+        ),
     }),
   ),
   strengths: z.array(

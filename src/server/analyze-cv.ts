@@ -5,6 +5,7 @@ import {
   type Analysis,
   type AnalysisRequest,
 } from '@/lib/analysis-schema';
+import { blankInventedFigures } from './invented-figures';
 import { ANALYSIS_INSTRUCTIONS, buildAnalysisPrompt } from './prompts';
 
 const DEFAULT_MODEL = 'openai/gpt-oss-120b';
@@ -27,5 +28,11 @@ export async function analyzeCv(
     },
   });
 
-  return output;
+  return {
+    ...output,
+    corrections: output.corrections.map((correction) => ({
+      ...correction,
+      rewrite: correction.rewrite && blankInventedFigures(correction.rewrite, request.cv),
+    })),
+  };
 }
